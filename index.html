@@ -1,522 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ScrubHub | Fast Data Cleaning & Preprocessing</title>
-    <meta name="description" content="ScrubHub cleans messy datasets fast — deduping, missing values, formatting — done by hand, delivered in 24-48 hours. Flat-rate packages or hourly for custom jobs.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
- 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: #0a0f1a;
-            color: #e2e8f0;
-            line-height: 1.6;
-        }
- 
-        .container {
-            max-width: 860px;
-            margin: 0 auto;
-            padding: 50px 20px;
-        }
- 
-        /* Hero Section */
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 40px;
-            margin-bottom: 50px;
-        }
- 
-        .hero-image {
-            flex: 0 0 260px;
-        }
- 
-        .hero-image img {
-            width: 100%;
-            border-radius: 16px;
-            border: 3px solid #1e293b;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-        }
- 
-        .hero-text {
-            flex: 1;
-            min-width: 280px;
-        }
- 
-        .hero-text h1 {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: #f8fafc;
-            margin-bottom: 8px;
-            letter-spacing: -0.5px;
-        }
- 
-        .hero-text .role {
-            font-size: 1.2rem;
-            color: #38bdf8;
-            margin-bottom: 18px;
-            font-weight: 500;
-        }
- 
-        .hero-text p {
-            font-size: 1.1rem;
-            color: #94a3b8;
-            max-width: 480px;
-            margin-bottom: 22px;
-        }
- 
-        .social-links {
-            display: flex;
-            gap: 16px;
-        }
- 
-        .social-links a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: #1e293b;
-            border: 1px solid #334155;
-            transition: all 0.2s ease;
-        }
- 
-        .social-links a:hover {
-            background: #0284c7;
-            border-color: #0284c7;
-        }
- 
-        .social-links svg {
-            width: 20px;
-            height: 20px;
-            fill: #94a3b8;
-            transition: fill 0.2s ease;
-        }
- 
-        .social-links a:hover svg {
-            fill: white;
-        }
- 
-        /* Sections */
-        .section {
-            background: #111827;
-            border: 1px solid #1e293b;
-            border-radius: 14px;
-            padding: 28px;
-            margin-bottom: 22px;
-        }
- 
-        .section h2 {
-            font-size: 1.2rem;
-            color: #38bdf8;
-            margin-bottom: 14px;
-            font-weight: 600;
-        }
- 
-        .section p {
-            color: #cbd5e1;
-            margin-bottom: 10px;
-        }
- 
-        ul {
-            list-style: none;
-            padding: 0;
-        }
- 
-        ul li {
-            padding: 6px 0;
-            padding-left: 20px;
-            position: relative;
-            color: #e2e8f0;
-        }
- 
-        ul li::before {
-            content: "▹";
-            position: absolute;
-            left: 0;
-            color: #38bdf8;
-        }
- 
-        .certs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 6px;
-        }
- 
-        .cert {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            color: #e2e8f0;
-            padding: 8px 14px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
- 
-        .cert svg {
-            width: 18px;
-            height: 18px;
-            fill: #38bdf8;
-        }
- 
-        .price {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #f8fafc;
-            margin: 10px 0 4px;
-        }
- 
-        .cta {
-            text-align: center;
-            margin-top: 40px;
-        }
- 
-        .email-btn {
-            display: inline-block;
-            background: #0284c7;
-            color: white;
-            padding: 15px 34px;
-            border-radius: 9px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: background 0.2s;
-        }
- 
-        .email-btn:hover {
-            background: #0369a1;
-        }
- 
-        /* Pricing tiers */
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px;
-            margin-top: 10px;
-        }
- 
-        .price-card {
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 18px;
-        }
- 
-        .price-card .tier-name {
-            font-weight: 700;
-            color: #f8fafc;
-            margin-bottom: 6px;
-        }
- 
-        .price-card .tier-price {
-            font-size: 1.4rem;
-            font-weight: 700;
-            color: #38bdf8;
-            margin-bottom: 8px;
-        }
- 
-        .price-card .tier-desc {
-            font-size: 0.92rem;
-            color: #94a3b8;
-        }
- 
-        .price-note {
-            font-size: 0.88rem;
-            color: #64748b;
-            margin-top: 12px;
-        }
- 
-        /* Security note */
-        .security-note {
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            background: #0f172a;
-            border: 1px solid #334155;
-            border-radius: 10px;
-            padding: 14px 16px;
-            margin-top: 14px;
-            font-size: 0.95rem;
-            color: #cbd5e1;
-        }
- 
-        .security-note svg {
-            flex: 0 0 20px;
-            width: 20px;
-            height: 20px;
-            fill: #38bdf8;
-            margin-top: 2px;
-        }
- 
-        /* FAQ */
-        .faq-item {
-            margin-bottom: 16px;
-        }
- 
-        .faq-item:last-child {
-            margin-bottom: 0;
-        }
- 
-        .faq-item h3 {
-            font-size: 1rem;
-            color: #f8fafc;
-            margin-bottom: 4px;
-        }
- 
-        .faq-item p {
-            color: #94a3b8;
-            margin-bottom: 0;
-        }
- 
-        /* Cookie consent banner */
-        .cookie-banner {
-            display: none;
-            position: fixed;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            z-index: 1000;
-            background: #0f172a;
-            border-top: 1px solid #334155;
-            padding: 16px 20px;
-            gap: 16px;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
-        }
- 
-        .cookie-banner p {
-            color: #cbd5e1;
-            font-size: 0.92rem;
-            margin: 0;
-            max-width: 520px;
-        }
- 
-        .cookie-banner-actions {
-            display: flex;
-            gap: 10px;
-            flex-shrink: 0;
-        }
- 
-        .cookie-banner-actions button {
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 600;
-            padding: 9px 18px;
-            border-radius: 7px;
-            cursor: pointer;
-            border: none;
-        }
- 
-        .cookie-accept {
-            background: #0284c7;
-            color: white;
-        }
- 
-        .cookie-accept:hover {
-            background: #0369a1;
-        }
- 
-        .cookie-decline {
-            background: transparent;
-            color: #94a3b8;
-            border: 1px solid #334155 !important;
-        }
- 
-        .cookie-decline:hover {
-            background: #1e293b;
-        }
- 
-        footer {
-            text-align: center;
-            margin-top: 60px;
-            color: #475569;
-            font-size: 0.9rem;
-        }
- 
-        @media (max-width: 700px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-            }
-            .hero-image {
-                flex: 0 0 auto;
-                max-width: 240px;
-                margin: 0 auto;
-            }
-            .hero-text h1 {
-                font-size: 2.3rem;
-            }
-            .social-links {
-                justify-content: center;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScrubsHub | Data Cleaning for Small Businesses</title>
+<meta name="description" content="ScrubsHub cleans messy customer lists for small businesses: duplicates merged, formats fixed, doubtful records flagged. Free pilot for my first two clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',system-ui,sans-serif;background:#FBFBF8;color:#14282B;line-height:1.6}
+a{color:#0E7C66}
+h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 0}
+.brand{font-weight:700;font-size:26px;letter-spacing:-.5px}
+.brand span{color:#0E7C66}
+.navlinks{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.navlinks a{color:#14282B;text-decoration:none;font-weight:500}
+.btn{display:inline-block;background:#0E7C66;color:#fff!important;text-decoration:none;font-weight:600;padding:14px 26px;border-radius:12px}
+.btn:hover{background:#0A5E4E}
+.btn.ghost{background:#fff;color:#14282B!important;border:1.5px solid #C9CFC8}
+.hero{padding:56px 0 64px;display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.hero-text{flex:1 1 440px}
+.eyebrow{font-weight:600;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:#0E7C66;margin-bottom:14px}
+h1{font-size:52px;line-height:1.05;letter-spacing:-1.4px;margin-bottom:20px}
+.lead{font-size:19px;color:#3F5255;max-width:600px;margin-bottom:26px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px}
+.photo{flex:0 0 240px}
+.photo img{width:100%;border-radius:16px;border:3px solid #E4E6E0;box-shadow:0 10px 30px rgba(20,40,43,.15)}
+.band{background:#fff;border-top:1px solid #E4E6E0;border-bottom:1px solid #E4E6E0}
+section{padding:64px 0}
+h2{font-size:34px;letter-spacing:-.8px;margin-bottom:10px}
+.sub{color:#3F5255;font-size:17px;max-width:680px;margin-bottom:28px}
+.ba{display:flex;flex-wrap:wrap;gap:22px}
+.ba>div{flex:1 1 430px;min-width:0}
+.tag{font-weight:600;font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:10px}
+.tag.b{color:#8A3B2E}.tag.a{color:#0A5E4E}
+.tbl{overflow-x:auto;border-radius:12px;font-size:14px}
+.tbl.b{background:#FBEFEA;border:1px solid #E8CFC6;color:#6B2D22}
+.tbl.a{background:#EEF8F4;border:1px solid #BFE0D6;color:#0F3B31}
+.grid{min-width:500px;display:grid;grid-template-columns:1.3fr 1.5fr 1.1fr 1.1fr}
+.grid div{padding:10px 14px;white-space:pre}
+.grid .h{font-weight:600;border-bottom:1px solid rgba(0,0,0,.12)}
+.note{font-size:14px;color:#3F5255;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #E4E6E0;border-radius:16px;padding:26px}
+.card .n{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;color:#0E7C66;margin-bottom:6px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:#3F5255}
+.price{font-size:24px;font-weight:700;color:#0E7C66;margin:6px 0}
+.dark{background:#14282B;color:#E6ECE8}
+.dark h2{color:#fff}
+.dark .sub,.dark p{color:#D4DDD8}
+.pill{display:inline-block;border:1px solid #4A6B6F;border-radius:999px;padding:6px 14px;font-size:14px;color:#fff;margin:4px 6px 0 0}
+.two{display:flex;flex-wrap:wrap;gap:40px}
+.two>div{flex:1 1 400px}
+ul.chk{list-style:none}
+ul.chk li{padding:5px 0 5px 22px;position:relative}
+ul.chk li:before{content:"✓";position:absolute;left:0;color:#7FD1B9;font-weight:700}
+.faq h3{font-size:17px;margin:16px 0 4px}
+.faq p{color:#3F5255}
+.pilot{text-align:center}
+.pilot h2{font-size:40px}
+.pilot p{color:#3F5255;font-size:18px;max-width:640px;margin:0 auto 24px}
+.social{display:flex;gap:14px;margin-top:22px}
+.social a{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #C9CFC8;display:inline-flex;align-items:center;justify-content:center}
+.social a:hover{background:#0E7C66;border-color:#0E7C66}
+.social svg{width:20px;height:20px;fill:#3F5255}
+.social a:hover svg{fill:#fff}
+footer{border-top:1px solid #E4E6E0;padding:26px 0;font-size:14px;color:#4A5A58;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+.cookie-banner{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1000;background:#14282B;color:#E6ECE8;padding:16px 20px;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}
+.cookie-banner p{font-size:14px;max-width:520px;margin:0}
+.cookie-banner button{font-family:inherit;font-size:14px;font-weight:600;padding:9px 18px;border-radius:8px;cursor:pointer;border:none;margin-left:8px}
+.cookie-accept{background:#0E7C66;color:#fff}
+.cookie-decline{background:transparent;color:#D4DDD8;border:1px solid #4A6B6F!important}
+@media(max-width:700px){h1{font-size:38px}h2{font-size:28px}.photo{flex:0 0 auto;max-width:220px}}
+</style>
 </head>
 <body>
-    <div class="container">
- 
-        <!-- Hero -->
-        <div class="hero">
-            <div class="hero-image">
-                <img src="IMG_2520.jpg" alt="Christian Cruz">
-            </div>
-            <div class="hero-text">
-                <h1>Christian Cruz</h1>
-                <div class="role">Data Cleaning • Analysis • Cybersecurity</div>
-                <p>I run ScrubHub — fast, hands-on data cleaning that turns messy spreadsheets into clean, analysis-ready datasets, usually within 24-48 hours. Navy veteran and Data Science graduate student.</p>
-                
-                <div class="social-links">
-                    <!-- LinkedIn -->
-                    <a href="https://linkedin.com/in/christian-cruz-threatintel" target="_blank" title="LinkedIn">
-                        <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                    </a>
- 
-                    <!-- GitHub -->
-                    <a href="https://github.com/Cchristian42" target="_blank" title="GitHub">
-                        <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                    </a>
- 
-                    <!-- Email / Gmail -->
-                    <a href="mailto:christian.c@scrubshub.net" title="Email">
-                        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                    </a>
-                </div>
-            </div>
-        </div>
- 
-        <!-- Services (moved above About/Certs so the business pitch leads, not the resume) -->
-        <div class="section">
-            <h2>Data Cleaning Services</h2>
-            <ul>
-                <li>Remove duplicates</li>
-                <li>Handle missing values</li>
-                <li>Standardize columns and formats</li>
-                <li>Prepare data for analysis or reporting</li>
-            </ul>
- 
-            <div class="pricing-grid">
-                <div class="price-card">
-                    <div class="tier-name">Basic Cleaning</div>
-                    <div class="tier-price">Starting at $85</div>
-                    <div class="tier-desc">Single file, deduped, standardized, missing values flagged. Under ~10,000 rows.</div>
-                </div>
-                <div class="price-card">
-                    <div class="tier-name">Standard + Dashboard</div>
-                    <div class="tier-price">Starting at $250</div>
-                    <div class="tier-desc">Everything in Basic, plus a simple summary/chart breakdown of your data.</div>
-                </div>
-                <div class="price-card">
-                    <div class="tier-name">Premium + Pipeline</div>
-                    <div class="tier-price">Custom quote</div>
-                    <div class="tier-desc">A reusable pipeline for recurring or growing datasets. Scoped after a quick look at your data.</div>
-                </div>
-            </div>
-            <div class="price-note">Custom or larger jobs quoted hourly at $35–$50/hr after a quick look at your data. Most jobs delivered in 24-48 hours.</div>
- 
-            <!-- TODO (Christian): once you've completed 1-2 real client jobs, add an anonymized
-                 before/after case study here. See outreach-and-profile-templates.md for the template.
-                 This is intentionally left out for now rather than filled with placeholder examples. -->
- 
-            <div class="security-note">
-                <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-                <div>Your data is handled by someone with a cybersecurity background (CompTIA Security+, Network+) — treated with real care around confidentiality, not just uploaded to a script and forgotten.</div>
-            </div>
-        </div>
- 
-        <!-- FAQ -->
-        <div class="section">
-            <h2>FAQ</h2>
-            <div class="faq-item">
-                <h3>What file formats do you accept?</h3>
-                <p>CSV and Excel (.xlsx) cover almost everything. If your file is something else, just ask.</p>
-            </div>
-            <div class="faq-item">
-                <h3>Is my data kept confidential?</h3>
-                <p>Yes. Files are used only for the scope of your job and not shared or reused elsewhere.</p>
-            </div>
-            <div class="faq-item">
-                <h3>How fast is turnaround?</h3>
-                <p>Most jobs are returned in 24-48 hours. Larger or custom jobs get a specific turnaround estimate upfront.</p>
-            </div>
-            <div class="faq-item">
-                <h3>Not sure what "clean" means for my data?</h3>
-                <p>Send a sample and describe what you're trying to do with it — happy to advise before you commit to anything.</p>
-            </div>
-        </div>
- 
-        <!-- About -->
-        <div class="section">
-            <h2>About Me</h2>
-            <p>I’m a U.S. Navy veteran with experience in network operations, log analysis, and incident response. I’m currently pursuing an MS in Data Science while working as a Network Engineer Associate supporting tactical systems.</p>
-            <p>I built ScrubHub to offer fast, reliable data cleaning using Python for people who need clean data without the hassle.</p>
-        </div>
- 
-        <!-- Certs -->
-        <div class="section">
-            <h2>Certifications</h2>
-            <div class="certs">
-                <div class="cert">
-                    <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
-                    CompTIA Security+
-                </div>
-                <div class="cert">
-                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-                    CompTIA Network+
-                </div>
-                <div class="cert">
-                    <svg viewBox="0 0 24 24"><path d="M12.01 2C6.5 2 2.02 6.49 2.02 12s4.48 10 9.99 10c5.53 0 10-4.49 10-10S17.52 2 12.01 2zM11 19.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
-                    CompTIA Linux+
-                </div>
-                <div class="cert">
-                    <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
-                    ITIL v4
-                </div>
-            </div>
-        </div>
- 
-        <!-- Current Focus -->
-        <div class="section">
-            <h2>Currently Working On</h2>
-            <ul>
-                <li>MS in Data Science (AI Optimization concentration)</li>
-                <li>Building practical data cleaning and analysis tools</li>
-                <li>Transitioning into Data Analyst and Threat Intelligence roles</li>
-            </ul>
-        </div>
- 
-        <!-- CTA -->
-        <div class="cta">
-            <a href="mailto:christian.c@scrubshub.net?subject=Data%20Cleaning%20Inquiry&body=Hi%20Christian%2C%0A%0AHere's%20a%20bit%20about%20my%20data%3A%0A-%20What%20it%20is%3A%20%0A-%20Roughly%20how%20many%20rows%2Ffiles%3A%20%0A-%20What%20I%20need%20cleaned%20up%3A%20%0A%0AThanks!" class="email-btn">Tell me about your data →</a>
-        </div>
- 
-        <footer>
-            ScrubHub • Christian Cruz
-        </footer>
-    </div>
- 
-    <!-- Cookie consent banner: analytics only loads after Accept -->
-    <div id="cookie-banner" class="cookie-banner">
-        <p>This site uses basic analytics to see how many people visit and where from. No ads, no data sold.</p>
-        <div class="cookie-banner-actions">
-            <button class="cookie-accept" onclick="scrubhubAcceptAnalytics()">Accept</button>
-            <button class="cookie-decline" onclick="scrubhubDeclineAnalytics()">Decline</button>
-        </div>
-    </div>
- 
-    <script>
+<div class="wrap">
+<nav>
+<div class="brand">Scrubs<span>Hub</span></div>
+<div class="navlinks">
+<a href="#sample">Before &amp; after</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+<a class="btn" href="#pilot">Get a free pilot</a>
+</div>
+</nav>
+
+<div class="hero">
+<div class="hero-text">
+<div class="eyebrow">Data cleaning for small businesses</div>
+<h1>Your messy customer list, clean and organized.</h1>
+<p class="lead">Duplicates, mixed-up phone formats, missing fields, dates in six styles. I fix the spreadsheet you have been putting off, and handle your data securely from start to finish. Free pilot cleanups are delivered in five business days.</p>
+<div class="cta-row">
+<a class="btn" href="#pilot">Get a free pilot</a>
+<a class="btn ghost" href="#sample">See a before and after</a>
+</div>
+<div class="social">
+<a href="https://linkedin.com/in/christian-cruz-threatintel" target="_blank" rel="noopener" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+<a href="https://github.com/Cchristian42" target="_blank" rel="noopener" title="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+<a href="mailto:christian.c@scrubshub.net" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+</div>
+</div>
+<div class="photo"><img src="IMG_2520.jpg" alt="Christian Cruz, founder of ScrubsHub"></div>
+</div>
+</div>
+
+<div class="band" id="sample"><div class="wrap"><section>
+<h2>See the difference in ten seconds</h2>
+<p class="sub">A customer list, before and after. Sample data only, no real customers.</p>
+<div class="ba">
+<div>
+<div class="tag b">Before</div>
+<div class="tbl b"><div class="grid">
+<div class="h">Name</div><div class="h">Phone</div><div class="h">Last visit</div><div class="h">Amount</div>
+<div>maria  gonzalez</div><div>(619) 555-0142</div><div>3/4/2026</div><div>$180</div>
+<div>GONZALEZ, MARIA</div><div>619.555.0142</div><div>March 4 2026</div><div>180.00</div>
+<div>James O'Neil</div><div>6195550178</div><div>2026-02-11</div><div>$95</div>
+<div>Priya Patel</div><div>858-555-0133</div><div>1/22/26</div><div>$1,250</div>
+<div>Tom Becker</div><div>555-0199</div><div>12/30/2025</div><div>n/a</div>
+</div></div>
+<p class="note">5 rows. Same customer twice, three phone styles, four date styles, amounts stored as text.</p>
+</div>
+<div>
+<div class="tag a">After</div>
+<div class="tbl a"><div class="grid">
+<div class="h">Name</div><div class="h">Phone</div><div class="h">Last visit</div><div class="h">Amount</div>
+<div>Maria Gonzalez</div><div>(619) 555-0142</div><div>2026-03-04</div><div>$180.00</div>
+<div>James O'Neil</div><div>(619) 555-0178</div><div>2026-02-11</div><div>$95.00</div>
+<div>Priya Patel</div><div>(858) 555-0133</div><div>2026-01-22</div><div>$1,250.00</div>
+<div>Tom Becker</div><div style="font-weight:600">555-0199 (flagged)</div><div>2025-12-30</div><div style="font-weight:600">blank (flagged)</div>
+</div></div>
+<p class="note">4 records. One duplicate merged, every format consistent. Doubtful fields are flagged for you, never guessed.</p>
+</div>
+</div>
+</section></div></div>
+
+<div class="wrap"><section id="how">
+<h2>How it works</h2>
+<p class="sub">Three steps, and your original file is never touched.</p>
+<div class="steps">
+<div class="card"><div class="n">STEP 1</div><h3>Send your file</h3><p>Share your customer list through a private, secure link. We confirm what you need cleaned and what a good result looks like.</p></div>
+<div class="card"><div class="n">STEP 2</div><h3>I clean and check it</h3><p>Duplicates merged, formats standardized, errors fixed. Anything I cannot be sure about gets flagged, not guessed.</p></div>
+<div class="card"><div class="n">STEP 3</div><h3>You get it back</h3><p>A clean file, a short report of what changed, and a list of records for you to confirm. Free pilots are delivered within five business days of receiving your complete file.</p></div>
+</div>
+</section></div>
+
+<div class="dark"><div class="wrap"><section>
+<div class="two">
+<div>
+<div class="eyebrow" style="color:#7FD1B9">Services</div>
+<h2>What I clean</h2>
+<ul class="chk">
+<li>Duplicate records found and merged</li>
+<li>Names, phones, emails and dates standardized</li>
+<li>Missing values handled and flagged</li>
+<li>Data prepared for analysis or reporting</li>
+</ul>
+</div>
+<div>
+<div class="eyebrow" style="color:#7FD1B9">Your data stays protected</div>
+<h2>Built by a cybersecurity professional</h2>
+<p>Customer data is sensitive. Files are handled through a private link, shared with no one, and deleted when the job is done. A one-page agreement spells it out.</p>
+<div style="margin-top:14px"><span class="pill">CompTIA Security+</span><span class="pill">CompTIA CySA+</span><span class="pill">CompTIA Network+</span><span class="pill">CompTIA Linux+</span></div>
+</div>
+</div>
+</section></div></div>
+
+<div class="wrap"><section id="pricing">
+<h2>Pricing</h2>
+<p class="sub">Flat-rate packages, so you know the cost before we start.</p>
+<div class="steps">
+<div class="card"><h3>Basic Cleaning</h3><div class="price">Starting at $85</div><p>Single file, deduped, standardized, missing values flagged. Under about 10,000 rows.</p></div>
+<div class="card"><h3>Standard + Dashboard</h3><div class="price">Starting at $250</div><p>Everything in Basic, plus a simple summary and chart breakdown of your data.</p></div>
+<div class="card"><h3>Premium + Pipeline</h3><div class="price">Custom quote</div><p>A reusable pipeline for recurring or growing datasets. Scoped after a quick look at your data.</p></div>
+</div>
+<p class="note">Custom or larger jobs are quoted hourly at $35 to $50 per hour after a quick look at your data. Paid jobs get a delivery date within one business day of reviewing your file.</p>
+</section></div>
+
+<div class="band"><div class="wrap"><section class="pilot" id="pilot">
+<h2>Free pilot for my first two clients</h2>
+<p>I will clean one customer list, up to a few hundred records, at no charge. In return, I ask for your honest feedback and, if you are happy, a short testimonial.</p>
+<a class="btn" href="mailto:christian.c@scrubshub.net?subject=Free%20pilot%20cleanup&body=Hi%20Christian%2C%0A%0AI'd%20like%20to%20ask%20about%20the%20free%20pilot.%0A%0A-%20Business%3A%20%0A-%20Roughly%20how%20many%20records%3A%20%0A-%20What%20bothers%20me%20most%20about%20the%20list%3A%20%0A%0AThanks!">Email me about the pilot →</a>
+</section></div></div>
+
+<div class="wrap"><section id="faq" class="faq">
+<h2>Questions</h2>
+<h3>What file formats do you accept?</h3><p>CSV and Excel (.xlsx) cover almost everything. If your file is something else, just ask.</p>
+<h3>Is my data kept confidential?</h3><p>Yes. Files are used only for your job, never shared or reused, and deleted when the work is finished. Please leave out payment card numbers and medical or treatment notes. I only need contact fields.</p>
+<h3>How fast is turnaround?</h3><p>Free pilots are delivered within five business days of receiving your complete file. For paid jobs, I review your file and give you a delivery date within one business day.</p>
+<h3>Will you change my software?</h3><p>No. You get back a cleaned file and decide when to load it. Please back up first.</p>
+<h3>Not sure what "clean" means for your data?</h3><p>Send a sample and tell me what you want to do with it. Happy to advise before you commit to anything.</p>
+<h3>About me</h3><p>I'm Christian Cruz, a U.S. Navy veteran with a cybersecurity background and a graduate student in Data Science. I built ScrubsHub to offer careful, reliable data cleaning with Python for people who need clean data without the hassle.</p>
+</section>
+
+<footer>
+<div class="brand" style="font-size:18px">Scrubs<span>Hub</span></div>
+<div>Data cleaning for small businesses • Christian Cruz • christian.c@scrubshub.net</div>
+</footer>
+</div>
+
+<div id="cookie-banner" class="cookie-banner">
+<p>This site uses basic analytics to see how many people visit and where from. No ads, no data sold.</p>
+<div><button class="cookie-accept" onclick="scrubsHubAcceptAnalytics()">Accept</button><button class="cookie-decline" onclick="scrubsHubDeclineAnalytics()">Decline</button></div>
+</div>
+
+<script>
         (function () {
             var CONSENT_KEY = "scrubhub_analytics_consent";
             var GA_ID = "G-6R3X7BWCSH";
@@ -552,13 +242,13 @@
                 if (el) el.style.display = "flex";
             }
  
-            window.scrubhubAcceptAnalytics = function () {
+            window.scrubsHubAcceptAnalytics = function () {
                 setConsent("granted");
                 loadAnalytics();
                 hideBanner();
             };
  
-            window.scrubhubDeclineAnalytics = function () {
+            window.scrubsHubDeclineAnalytics = function () {
                 setConsent("denied");
                 hideBanner();
             };
